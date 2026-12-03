@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Harvest — grow words, reap points</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="app">
+  <header class="masthead">
+    <h1><span class="sprout">🌾</span> Word Harvest</h1>
+    <p class="tagline">Grow words, reap points — a two-minute word garden.</p>
+  </header>
+
+  <section class="stats" aria-label="Score">
+    <div class="stat"><span class="label">Score</span><strong id="score">0</strong></div>
+    <div class="stat"><span class="label">Level</span><strong id="level">1</strong></div>
+    <div class="stat"><span class="label">Streak</span><strong id="streak">x1</strong></div>
+    <div class="stat time"><span class="label">Time left</span><strong id="time-text">2:00</strong>
+      <div class="timebar"><div id="time-fill"></div></div>
+    </div>
+  </section>
+
+  <section id="board" class="board" aria-label="Letter board"></section>
+
+  <section class="tray" aria-label="Your word">
+    <div class="word-box">
+      <div id="word" class="word">—</div>
+      <div id="word-count" class="word-count">tap tiles to spell</div>
+    </div>
+    <button id="harvest" class="btn primary" type="button">Harvest ✓</button>
+    <button id="clear" class="btn" type="button">Clear</button>
+  </section>
+
+  <section class="controls">
+    <button id="shuffle" class="btn" type="button">Shuffle (−10)</button>
+    <button id="hint" class="btn" type="button">Hint (−10) · 3 left</button>
+  </section>
+
+  <p id="message" class="message info">Tap touching tiles to spell a word, then HARVEST it!</p>
+
+  <section class="harvested" aria-label="Words harvested">
+    <h2>Harvested words</h2>
+    <ul id="found"><li class="empty">No harvest yet — find your first word!</li></ul>
+  </section>
+
+  <footer class="foot">
+    <p>Keyboard: <b>Enter</b> harvest · <b>Backspace</b> clear · <b>H</b> hint · <b>S</b> shuffle</p>
+  </footer>
+
+  <div id="start-screen" class="overlay">
+    <div class="panel">
+      <h2>🌾 Word Harvest</h2>
+      <p class="lede">A two-minute word garden. Spell words from the letter field — every word you harvest makes room for fresh letters to grow.</p>
+      <h3>How to play</h3>
+      <ul class="rules">
+        <li><b>Spell:</b> tap tiles that touch — sideways, up, down or diagonally. Each tile once per word. Words need at least 3 letters.</li>
+        <li><b>Harvest:</b> tap <b>Harvest</b> (or press Enter). Real words score letter points × a length bonus.</li>
+        <li><b>The twist — the garden regrows:</b> harvested tiles vanish, the letters above fall down, and fresh letters rain in. The board never runs dry.</li>
+        <li><b>Streaks:</b> valid words in a row multiply your points, up to ×5. One wrong word breaks the streak.</li>
+        <li><b>Bloom:</b> every 5th harvest sprouts a golden Bloom tile — use it in a word for 5× its letter.</li>
+        <li><b>Stuck?</b> Shuffle the field (−10 pts) or take a Hint (−10 pts, 3 per round).</li>
+      </ul>
+      <p class="goal">Score as much as you can in <b>2:00</b>. Every 150 points grows you a level.</p>
+      <button id="play" class="btn primary big" type="button">Start harvesting</button>
+    </div>
+  </div>
+
+  <div id="end-screen" class="overlay" hidden>
+    <div class="panel">
+      <h2>🌻 Harvest done!</h2>
+      <p class="lede">The sun has set on your garden. Here is your haul:</p>
+      <dl class="results">
+        <div><dt>Final score</dt><dd id="final-score">0</dd></div>
+        <div><dt>Words harvested</dt><dd id="final-words">0</dd></div>
+        <div><dt>Best word</dt><dd id="final-best">—</dd></div>
+        <div><dt>Best streak</dt><dd id="final-streak">x0</dd></div>
+        <div><dt>Level reached</dt><dd id="final-level">1</dd></div>
+      </dl>
+      <button id="again" class="btn primary big" type="button">Play again</button>
+    </div>
+  </div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
